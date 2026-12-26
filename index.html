@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3a1022">
+<meta name="description" content="Handmade bracelets, phone charms, gajra accessories and keepsakes at Bismillah Beads.">
+<title>Bismillah Beads — Little Beads, Beautiful Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--w9:#210813;--w8:#3b1023;--w7:#54172f;--rose:#b86b7d;--cream:#fff8f0;--gold:#d6ad72;--gl:#f3d8a8;--ink:#3a1825;--serif:'Playfair Display',Georgia,serif;--script:'Great Vibes',cursive;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}
+button,input,select,textarea{font:inherit}a{color:inherit}img{display:block;max-width:100%}
+.c{width:min(1100px,calc(100% - 32px));margin-inline:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(48,12,28,.97);border-bottom:1px solid rgba(214,173,114,.35);color:var(--cream)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:36px var(--script);color:var(--gl);text-decoration:none}
+nav a{margin-right:22px;font-size:12px;letter-spacing:.06em;text-decoration:none;color:#f8e8dd}
+.cartbtn{position:relative;padding:9px 16px;border:1px solid rgba(243,216,168,.4);border-radius:99px;color:var(--gl);background:none;font-size:12px;cursor:pointer}
+#count{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;border-radius:99px;background:var(--gold);color:var(--w9);font-size:10px;font-weight:700}
+.hero{position:relative;isolation:isolate;min-height:480px;display:grid;align-items:center;color:var(--cream);background:#3a0d22}
+.hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1600&q=80') center/cover;opacity:.7}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(37,6,19,.96),rgba(57,10,30,.6) 60%,rgba(37,6,19,.25))}
+.hero h1{margin:0;color:var(--gl);font:400 clamp(60px,12vw,108px)/.9 var(--script)}
+.hero p{max-width:420px;margin:18px 0 0;color:#f3dcd2;font:15px/1.8 var(--serif)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid rgba(243,216,168,.65);border-radius:99px;color:var(--cream);background:none;font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;cursor:pointer}
+.gold{border:0;color:var(--w9);background:linear-gradient(120deg,#f4d9a8,#c99559)}
+.sec{padding:70px 0}.sec h2{margin:0 0 6px;text-align:center;color:var(--w8);font:400 clamp(42px,8vw,56px) var(--script)}
+.sub{margin:0 0 28px;text-align:center;color:#8f7478;font:13px var(--serif)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-bottom:22px}
+#filters{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:8px 14px;border:1px solid #e5d4c6;border-radius:99px;color:#79545d;background:none;font-size:11px;cursor:pointer}
+.chip.on{border-color:var(--w7);color:#fff;background:var(--w7)}
+#q{width:min(230px,100%);height:38px;padding:0 14px;border:1px solid #e5d4c6;border-radius:99px;font-size:12px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{overflow:hidden;border:1px solid #ecdcd0;border-radius:8px;background:#fff}
+.ph{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(135deg,#f1d9d6,#e6b9c0)}
+.ph::before{content:'✦';color:rgba(112,35,65,.35);font-size:40px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;padding:5px 9px;border-radius:99px;background:rgba(255,248,240,.93);color:var(--w8);font-size:9px;font-weight:700;text-transform:uppercase}
+.pi{padding:14px}.pi small{color:#a17875;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.pi h3{margin:5px 0;color:var(--w8);font:500 17px var(--serif)}.pi p{min-height:32px;margin:0;color:#8c7776;font-size:11px;line-height:1.6}
+.pb{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid #f0e6df}
+.pb b{color:var(--w7);font:600 14px var(--serif)}
+.add{padding:9px 14px;border:0;border-radius:99px;color:#fff;background:var(--w7);font-size:10px;font-weight:700;cursor:pointer}
+.empty{grid-column:1/-1;padding:40px 16px;text-align:center;color:#856a70}
+.story{color:var(--cream);background:linear-gradient(110deg,#3a0e22,#681f3b);text-align:center}
+.story h2{color:var(--gl)}.story p{max-width:560px;margin:0 auto 24px;color:#f1dcd7;font:14px/2 var(--serif)}
+footer{padding:26px 0;color:#bfa5a0;background:var(--w9);font-size:11px}
+.fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.lk{border:0;color:#cbb3aa;background:none;font-size:11px;text-decoration:underline;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:80;display:none;background:rgba(22,4,12,.65)}.ov.open{display:block}
+.drawer{position:absolute;top:0;right:0;width:min(420px,100%);height:100%;display:flex;flex-direction:column;padding:22px;background:var(--cream)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #e7d7ca}
+.dh h2{margin:0;color:var(--w8);font:32px var(--script)}
+.x{width:36px;height:36px;border:1px solid #e1cfc2;border-radius:50%;color:var(--w8);background:none;font-size:17px;cursor:pointer}
+#lines{flex:1;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee2d9;font-size:13px}
+.line h4{margin:0 0 4px;color:var(--w8);font:15px var(--serif)}.line small{color:#987d7b}
+.qty{margin-top:8px}.qty button{width:26px;height:26px;border:1px solid #decbbb;border-radius:50%;background:#fff;cursor:pointer}
+.rm{border:0;color:#a75c6a;background:none;font-size:11px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;padding:14px 0;color:var(--w8);font:600 17px var(--serif)}
+.modal{position:fixed;inset:0;z-index:90;display:none;overflow-y:auto;padding:16px;background:rgba(22,4,12,.75)}.modal.open{display:block}
+.mc{width:min(680px,100%);margin:16px auto;padding:22px;border-radius:12px;background:var(--cream)}
+.mc h2{margin:0;color:var(--w8);font:34px var(--script)}.mc h3{margin:22px 0 8px;color:var(--w8);font:18px var(--serif)}
+.note{margin:12px 0;padding:10px 12px;border-left:3px solid #c18e5c;background:#f5e9dc;color:#6d5254;font-size:11px;line-height:1.6}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .f{grid-column:1/-1}
+.mc label{display:block;margin-bottom:4px;color:#72515a;font-size:11px;font-weight:700}
+.mc input,.mc textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid #dfcbbb;border-radius:6px;background:#fff;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee2d9}
+.row b{display:block;color:var(--w8);font:14px var(--serif)}.row small{color:#947b78}
+.sm{padding:8px 11px;border:1px solid #dcc6b8;border-radius:6px;background:#fff;font-size:11px;cursor:pointer}.del{color:#a34255}
+#toast{position:fixed;z-index:120;left:50%;bottom:22px;max-width:calc(100% - 32px);padding:12px 18px;border-radius:99px;background:var(--w9);color:var(--cream);font-size:12px;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:.25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){nav{display:none}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pi{padding:11px}.pi p{display:none}.sec{padding:52px 0}.g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="c nav"><a class="brand" href="#top">Bismillah Beads</a><nav><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav><button class="cartbtn" id="openCart" aria-label="Open cart">🛍 Cart<span id="count">0</span></button></div></header>
+<main id="top">
+<section class="hero"><div class="c"><h1>Bismillah<br>Beads</h1><p>Little beads, beautiful stories. Handmade bracelets, phone charms, gajra accessories and keepsakes.</p><div class="btns"><a class="btn gold" href="#shop">Shop Now</a><a class="btn" id="wa1" href="#contact" target="_blank" rel="noopener">Order on WhatsApp</a></div></div></section>
+<section class="sec" id="shop"><div class="c"><h2>Our Collection</h2><p class="sub">Handmade with love, bead by bead</p>
+<div class="bar"><div id="filters"></div><input id="q" type="search" placeholder="Search products…" aria-label="Search products"></div>
+<div id="grid"></div></div></section>
+<section class="sec story" id="story"><div class="c"><h2>Our Story</h2><p>Every piece at Bismillah Beads is made by hand, one bead at a time, so that your small everyday things carry a little beauty and a lot of heart.</p></div></section>
+<section class="sec" id="contact"><div class="c" style="text-align:center"><h2>Order With Us</h2><p class="sub">Message us to place an order or ask for a custom design</p><div class="btns" style="justify-content:center"><a class="btn gold" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="ig" href="#" target="_blank" rel="noopener" style="color:var(--w7);border-color:var(--w7)">Instagram</a></div></div></section>
+</main>
+<footer><div class="c fr"><span>© Bismillah Beads. All rights reserved.</span><button class="lk" id="openMgr">Store Manager</button></div></footer>
+
+<div class="ov" id="cartOv"><aside class="drawer"><div class="dh"><h2>Your Cart</h2><button class="x" id="closeCart" aria-label="Close">✕</button></div><div id="lines"></div><div class="tot"><span>Total</span><span id="total"></span></div><button class="btn gold" id="checkout" style="justify-content:center">Order on WhatsApp</button></aside></div>
+
+<div class="modal" id="mgr"><div class="mc">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Store Manager</h2><button class="x" id="closeMgr" aria-label="Close">✕</button></div>
+<div id="lock"><p class="note">Password daalein (shuru mein 1234 hai).</p><input id="pw" type="password" placeholder="Password"><br><br><button class="btn gold" id="unlock">Open</button></div>
+<div id="panel" hidden>
+<p class="note">Yahan ke changes pehle sirf aapke browser mein dikhte hain. Website par sab ko dikhane ke liye neeche "products.js download" dabayein aur GitHub par purani products.js replace karein.</p>
+<h3 id="ft">Product add karein</h3>
+<form id="pf"><div class="g">
+<div><label>Naam</label><input name="name" required></div><div><label>Category</label><input name="cat" placeholder="Bracelets, Gajra…" list="cats"><datalist id="cats"></datalist></div>
+<div><label>Price</label><input name="price" type="number" min="0" required></div><div><label>Tag (optional)</label><input name="tag" placeholder="New, Bestseller"></div>
+<div class="f"><label>Description</label><textarea name="desc" rows="2"></textarea></div>
+<div class="f"><label>Photo link ya images/naam.jpg</label><input name="img" id="img"></div>
+<div class="f"><label>Ya phone/gallery se photo chunein</label><input type="file" id="file" accept="image/*"></div>
+</div><br><button class="btn gold" id="sub" type="submit">Save product</button> <button class="sm" type="button" id="cancel" hidden>Cancel edit</button></form>
+<h3>Products</h3><div id="plist"></div>
+<h3>Settings</h3><div class="g"><div><label>WhatsApp number (923001234567)</label><input id="s_wa" inputmode="numeric"></div><div><label>Instagram link</label><input id="s_ig"></div><div><label>Currency</label><input id="s_cur"></div><div><label>Manager password</label><input id="s_pw"></div></div>
+<br><button class="btn gold" id="export">products.js download</button> <button class="sm" id="reset">Draft hatao</button>
+</div></div></div>
+<div id="toast"></div>
+<script src="products.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=JSON.stringify(window.SHOP||{products:[]});
+let shop=JSON.parse(base),cart=[],cat='All',q='',editId=null;
+try{const d=JSON.parse(localStorage.getItem('bb_draft'));if(d&&d.base===base)shop=d.shop}catch(e){}
+try{cart=JSON.parse(localStorage.getItem('bb_cart'))||[]}catch(e){}
+shop.products=shop.products||[];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)}
+const save=()=>{try{localStorage.setItem('bb_draft',JSON.stringify({base,shop}))}catch(e){toast('Draft save nahi hua, photo bohat bari hai')}};
+const money=n=>(shop.currency||'Rs.')+' '+Number(n||0).toLocaleString();
+const byId=id=>shop.products.find(p=>p.id===id);
+function links(){const n=(shop.whatsapp||'').replace(/\D/g,'');['#wa1','#wa2'].forEach(s=>{$(s).href=n?'https://wa.me/'+n:'#contact'});$('#ig').style.display=shop.instagram?'':'none';$('#ig').href=shop.instagram||'#'}
+function renderShop(){
+ const cats=['All',...new Set(shop.products.map(p=>p.cat).filter(Boolean))];if(!cats.includes(cat))cat='All';
+ $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ const list=shop.products.filter(p=>(cat==='All'||p.cat===cat)&&(p.name+' '+(p.desc||'')).toLowerCase().includes(q));
+ $('#grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:''}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</div><div class="pi"><small>${esc(p.cat)}</small><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="pb"><b>${money(p.price)}</b><button class="add" data-id="${p.id}">Add</button></div></div></article>`).join(''):'<div class="empty">Koi product nahi mila.</div>';
+}
+function renderCart(){
+ cart=cart.filter(l=>byId(l.id));
+ try{localStorage.setItem('bb_cart',JSON.stringify(cart))}catch(e){}
+ const rows=cart.map(l=>({p:byId(l.id),q:l.q}));
+ $('#count').textContent=cart.reduce((a,l)=>a+l.q,0);
+ $('#lines').innerHTML=rows.length?rows.map(({p,q})=>`<div class="line"><div><h4>${esc(p.name)}</h4><small>${money(p.price)}</small><div class="qty"><button data-m="${p.id}">−</button> ${q} <button data-p="${p.id}">+</button></div></div><div style="text-align:right"><b>${money(p.price*q)}</b><br><button class="rm" data-r="${p.id}">Hatao</button></div></div>`).join(''):'<p class="empty">Cart khali hai.</p>';
+ $('#total').textContent=money(rows.reduce((a,r)=>a+r.p.price*r.q,0));
+}
+$('#filters').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderShop()}};
+$('#q').oninput=e=>{q=e.target.value.toLowerCase();renderShop()};
+$('#grid').onclick=e=>{const id=+e.target.dataset.id;if(!id)return;const l=cart.find(x=>x.id===id);l?l.q++:cart.push({id,q:1});renderCart();toast('Cart mein add ho gaya ✓')};
+$('#lines').onclick=e=>{const d=e.target.dataset;const id=+(d.m||d.p||d.r);if(!id)return;const l=cart.find(x=>x.id===id);if(d.p)l.q++;if(d.m&&--l.q<1)cart=cart.filter(x=>x!==l);if(d.r)cart=cart.filter(x=>x!==l);renderCart()};
+$('#openCart').onclick=()=>$('#cartOv').classList.add('open');
+$('#closeCart').onclick=()=>$('#cartOv').classList.remove('open');
+$('#cartOv').onclick=e=>{if(e.target.id==='cartOv')e.target.classList.remove('open')};
+$('#checkout').onclick=()=>{
+ if(!cart.length)return toast('Pehle kuch cart mein add karein');
+ const n=(shop.whatsapp||'').replace(/\D/g,'');if(!n)return toast('Store Manager mein WhatsApp number daalein');
+ let t=0;const L=cart.map((l,i)=>{const p=byId(l.id);t+=p.price*l.q;return (i+1)+') '+p.name+' x'+l.q+' = '+money(p.price*l.q)});
+ window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Assalam o Alaikum! Mujhe ye order karna hai:\n'+L.join('\n')+'\nTotal: '+money(t)+'\n\nNaam aur address:'),'_blank');
+};
+/* Store Manager */
+function renderMgr(){
+ $('#plist').innerHTML=shop.products.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${money(p.price)}</small></div><div><button class="sm" data-e="${p.id}">Edit</button> <button class="sm del" data-d="${p.id}">Delete</button></div></div>`).join('')||'<p class="empty">Abhi koi product nahi.</p>';
+ $('#cats').innerHTML=[...new Set(shop.products.map(p=>p.cat))].map(c=>`<option value="${esc(c)}">`).join('');
+}
+function refresh(){save();renderMgr();renderShop();renderCart();links()}
+function openMgr(){$('#mgr').classList.add('open');document.body.style.overflow='hidden';if(sessionStorage.bb_ok)showPanel()}
+function showPanel(){$('#lock').hidden=true;$('#panel').hidden=false;$('#s_wa').value=shop.whatsapp||'';$('#s_ig').value=shop.instagram||'';$('#s_cur').value=shop.currency||'';$('#s_pw').value=shop.pass||'';renderMgr()}
+function stopEdit(){editId=null;$('#pf').reset();$('#ft').textContent='Product add karein';$('#sub').textContent='Save product';$('#cancel').hidden=true}
+$('#openMgr').onclick=openMgr;
+$('#closeMgr').onclick=()=>{$('#mgr').classList.remove('open');document.body.style.overflow=''};
+$('#unlock').onclick=()=>{if($('#pw').value===(shop.pass||'1234')){sessionStorage.bb_ok=1;showPanel()}else toast('Password ghalat hai')};
+$('#pf').onsubmit=e=>{e.preventDefault();const f=e.target,v=k=>f.elements[k].value.trim();
+ const p={name:v('name'),cat:v('cat')||'General',price:+v('price')||0,tag:v('tag'),desc:v('desc'),img:v('img')};
+ if(editId)Object.assign(byId(editId),p);else{p.id=Math.max(0,...shop.products.map(x=>x.id))+1;shop.products.push(p)}
+ stopEdit();refresh();toast('Save ho gaya ✓')};
+$('#cancel').onclick=stopEdit;
+$('#plist').onclick=e=>{const d=e.target.dataset;
+ if(d.e){const p=byId(+d.e),f=$('#pf');editId=p.id;['name','cat','price','tag','desc','img'].forEach(k=>f.elements[k].value=p[k]==null?'':p[k]);$('#ft').textContent='Product edit karein';$('#sub').textContent='Update product';$('#cancel').hidden=false;f.scrollIntoView({behavior:'smooth'})}
+ if(d.d&&confirm('Ye product delete karein?')){shop.products=shop.products.filter(p=>p.id!==+d.d);refresh()}};
+$('#file').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('#img').value=c.toDataURL('image/jpeg',.78);toast('Photo lag gayi ✓')};im.src=r.result};r.readAsDataURL(file)};
+[['#s_wa','whatsapp'],['#s_ig','instagram'],['#s_cur','currency'],['#s_pw','pass']].forEach(([s,k])=>$(s).oninput=e=>{shop[k]=e.target.value.trim();save();links();renderShop();renderCart()});
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.SHOP = '+JSON.stringify(shop,null,1)+';\n'],{type:'text/javascript'}));a.download='products.js';a.click();toast('products.js download ho gayi. Ab GitHub par upload karein')};
+$('#reset').onclick=()=>{if(confirm('Draft hata kar live products wapas laayein?')){localStorage.removeItem('bb_draft');location.reload()}};
+renderShop();renderCart();links();
+</script>
+</body>
+</html>
