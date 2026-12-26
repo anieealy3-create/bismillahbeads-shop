@@ -98,7 +98,7 @@ footer{padding:26px 0;color:#bfa5a0;background:var(--w9);font-size:11px}
 <div style="display:flex;justify-content:space-between;align-items:center"><h2>Store Manager</h2><button class="x" id="closeMgr" aria-label="Close">✕</button></div>
 <div id="lock"><p class="note">Password daalein (shuru mein 1234 hai).</p><input id="pw" type="password" placeholder="Password"><br><br><button class="btn gold" id="unlock">Open</button></div>
 <div id="panel" hidden>
-<p class="note">Yahan ke changes pehle sirf aapke browser mein dikhte hain. Website par sab ko dikhane ke liye neeche "products.js download" dabayein aur GitHub par purani products.js replace karein.</p>
+<p class="note">Yahan ke changes pehle sirf aapke browser mein dikhte hain. Sab ko dikhane ke liye neeche <b>Publish</b> dabayein.</p>
 <h3 id="ft">Product add karein</h3>
 <form id="pf"><div class="g">
 <div><label>Naam</label><input name="name" required></div><div><label>Category</label><input name="cat" placeholder="Bracelets, Gajra…" list="cats"><datalist id="cats"></datalist></div>
@@ -109,7 +109,8 @@ footer{padding:26px 0;color:#bfa5a0;background:var(--w9);font-size:11px}
 </div><br><button class="btn gold" id="sub" type="submit">Save product</button> <button class="sm" type="button" id="cancel" hidden>Cancel edit</button></form>
 <h3>Products</h3><div id="plist"></div>
 <h3>Settings</h3><div class="g"><div><label>WhatsApp number (923001234567)</label><input id="s_wa" inputmode="numeric"></div><div><label>Instagram ID ya link</label><input id="s_ig"></div><div><label>TikTok ID ya link</label><input id="s_tt"></div><div><label>Currency</label><input id="s_cur"></div><div><label>Manager password</label><input id="s_pw"></div></div>
-<br><button class="btn gold" id="export">products.js download</button> <button class="sm" id="reset">Draft hatao</button>
+<p><label>GitHub token (sirf isi phone mein rehta hai)</label><input id="s_tok" type="password" autocomplete="off"></p>
+<button class="btn gold" id="publish" type="button">Publish</button> <button class="sm" id="export">products.js download</button> <button class="sm" id="reset">Draft hatao</button>
 </div></div></div>
 <div id="toast"></div>
 <script src="products.js"></script>
@@ -176,6 +177,29 @@ $('#file').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new
  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('#img').value=c.toDataURL('image/jpeg',.78);toast('Photo lag gayi ✓')};im.src=r.result};r.readAsDataURL(file)};
 [['#s_wa','whatsapp'],['#s_ig','instagram'],['#s_tt','tiktok'],['#s_cur','currency'],['#s_pw','pass']].forEach(([s,k])=>$(s).oninput=e=>{shop[k]=e.target.value.trim();save();links();renderShop();renderCart()});
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.SHOP = '+JSON.stringify(shop,null,1)+';\n'],{type:'text/javascript'}));a.download='products.js';a.click();toast('products.js download ho gayi. Ab GitHub par upload karein')};
+const API='https://api.github.com/repos/anieealy3-create/bismillahbeads-shop/contents/products.js';
+const getTok=()=>{try{return localStorage.getItem('bb_token')||''}catch(e){return''}};
+$('#s_tok').value=getTok();
+$('#s_tok').oninput=e=>{try{localStorage.setItem('bb_token',e.target.value.trim())}catch(x){toast('Token save nahi hua')}};
+$('#publish').onclick=async()=>{
+ const tok=$('#s_tok').value.trim(),b=$('#publish');
+ if(!tok)return toast('Pehle GitHub token daalein');
+ b.disabled=true;b.textContent='Publish ho raha hai...';
+ try{
+  const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+  const g=await fetch(API+'?ref=main',{headers:h,cache:'no-store'});
+  if(!g.ok)throw g.status;
+  const sha=(await g.json()).sha;
+  const bytes=new TextEncoder().encode('window.SHOP = '+JSON.stringify(shop,null,1)+';\n');
+  let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  const r=await fetch(API,{method:'PUT',headers:h,body:JSON.stringify({message:'Products update',content:btoa(bin),sha,branch:'main'})});
+  if(!r.ok)throw r.status;
+  toast('Published ✓ 1-2 minute mein website update hogi');
+ }catch(s){
+  toast(s===401?'Token ghalat ya expire ho gaya':s===403||s===404?'Token ko is repo ki permission nahi':'Publish nahi hua, internet check karke dobara dabayein');
+ }
+ b.disabled=false;b.textContent='Publish';
+};
 $('#reset').onclick=()=>{if(confirm('Draft hata kar live products wapas laayein?')){localStorage.removeItem('bb_draft');location.reload()}};
 renderShop();renderCart();links();
 const hm=()=>{if(location.hash==='#bb-owner')openMgr()};addEventListener('hashchange',hm);hm();
