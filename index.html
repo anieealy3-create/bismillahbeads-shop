@@ -88,9 +88,9 @@ footer{padding:26px 0;color:#bfa5a0;background:var(--w9);font-size:11px}
 <div class="bar"><div id="filters"></div><input id="q" type="search" placeholder="Search products…" aria-label="Search products"></div>
 <div id="grid"></div></div></section>
 <section class="sec story" id="story"><div class="c"><h2>Our Story</h2><p>Every piece at Bismillah Beads is made by hand, one bead at a time, so that your small everyday things carry a little beauty and a lot of heart.</p></div></section>
-<section class="sec" id="contact"><div class="c" style="text-align:center"><h2>Order With Us</h2><p class="sub">Message us to place an order or ask for a custom design</p><div class="btns" style="justify-content:center"><a class="btn gold" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="ig" href="#" target="_blank" rel="noopener" style="color:var(--w7);border-color:var(--w7)">Instagram</a></div></div></section>
+<section class="sec" id="contact"><div class="c" style="text-align:center"><h2>Order With Us</h2><p class="sub">Message us to place an order or ask for a custom design</p><div class="btns" style="justify-content:center"><a class="btn gold" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="ig" href="#" target="_blank" rel="noopener" style="color:var(--w7);border-color:var(--w7)">Instagram</a><a class="btn" id="tt" href="#" target="_blank" rel="noopener" style="color:var(--w7);border-color:var(--w7)">TikTok</a></div></div></section>
 </main>
-<footer><div class="c fr"><span>© Bismillah Beads. All rights reserved.</span><button class="lk" id="openMgr">Store Manager</button></div></footer>
+<footer><div class="c fr"><span>© Bismillah Beads. All rights reserved.</span></div></footer>
 
 <div class="ov" id="cartOv"><aside class="drawer"><div class="dh"><h2>Your Cart</h2><button class="x" id="closeCart" aria-label="Close">✕</button></div><div id="lines"></div><div class="tot"><span>Total</span><span id="total"></span></div><button class="btn gold" id="checkout" style="justify-content:center">Order on WhatsApp</button></aside></div>
 
@@ -108,7 +108,7 @@ footer{padding:26px 0;color:#bfa5a0;background:var(--w9);font-size:11px}
 <div class="f"><label>Ya phone/gallery se photo chunein</label><input type="file" id="file" accept="image/*"></div>
 </div><br><button class="btn gold" id="sub" type="submit">Save product</button> <button class="sm" type="button" id="cancel" hidden>Cancel edit</button></form>
 <h3>Products</h3><div id="plist"></div>
-<h3>Settings</h3><div class="g"><div><label>WhatsApp number (923001234567)</label><input id="s_wa" inputmode="numeric"></div><div><label>Instagram link</label><input id="s_ig"></div><div><label>Currency</label><input id="s_cur"></div><div><label>Manager password</label><input id="s_pw"></div></div>
+<h3>Settings</h3><div class="g"><div><label>WhatsApp number (923001234567)</label><input id="s_wa" inputmode="numeric"></div><div><label>Instagram ID ya link</label><input id="s_ig"></div><div><label>TikTok ID ya link</label><input id="s_tt"></div><div><label>Currency</label><input id="s_cur"></div><div><label>Manager password</label><input id="s_pw"></div></div>
 <br><button class="btn gold" id="export">products.js download</button> <button class="sm" id="reset">Draft hatao</button>
 </div></div></div>
 <div id="toast"></div>
@@ -125,7 +125,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 const save=()=>{try{localStorage.setItem('bb_draft',JSON.stringify({base,shop}))}catch(e){toast('Draft save nahi hua, photo bohat bari hai')}};
 const money=n=>(shop.currency||'Rs.')+' '+Number(n||0).toLocaleString();
 const byId=id=>shop.products.find(p=>p.id===id);
-function links(){const n=(shop.whatsapp||'').replace(/\D/g,'');['#wa1','#wa2'].forEach(s=>{$(s).href=n?'https://wa.me/'+n:'#contact'});$('#ig').style.display=shop.instagram?'':'none';$('#ig').href=shop.instagram||'#'}
+const soc=(v,b)=>/^https?:/i.test(v||'')?v:b+String(v||'').trim().replace(/^@/,'');function links(){const n=(shop.whatsapp||'').replace(/\D/g,'');['#wa1','#wa2'].forEach(s=>{$(s).href=n?'https://wa.me/'+n:'#contact'});$('#ig').style.display=shop.instagram?'':'none';$('#ig').href=soc(shop.instagram,'https://instagram.com/');$('#tt').style.display=shop.tiktok?'':'none';$('#tt').href=soc(shop.tiktok,'https://www.tiktok.com/@')}
 function renderShop(){
  const cats=['All',...new Set(shop.products.map(p=>p.cat).filter(Boolean))];if(!cats.includes(cat))cat='All';
  $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
@@ -160,9 +160,8 @@ function renderMgr(){
 }
 function refresh(){save();renderMgr();renderShop();renderCart();links()}
 function openMgr(){$('#mgr').classList.add('open');document.body.style.overflow='hidden';if(sessionStorage.bb_ok)showPanel()}
-function showPanel(){$('#lock').hidden=true;$('#panel').hidden=false;$('#s_wa').value=shop.whatsapp||'';$('#s_ig').value=shop.instagram||'';$('#s_cur').value=shop.currency||'';$('#s_pw').value=shop.pass||'';renderMgr()}
+function showPanel(){$('#lock').hidden=true;$('#panel').hidden=false;$('#s_wa').value=shop.whatsapp||'';$('#s_ig').value=shop.instagram||'';$('#s_tt').value=shop.tiktok||'';$('#s_cur').value=shop.currency||'';$('#s_pw').value=shop.pass||'';renderMgr()}
 function stopEdit(){editId=null;$('#pf').reset();$('#ft').textContent='Product add karein';$('#sub').textContent='Save product';$('#cancel').hidden=true}
-$('#openMgr').onclick=openMgr;
 $('#closeMgr').onclick=()=>{$('#mgr').classList.remove('open');document.body.style.overflow=''};
 $('#unlock').onclick=()=>{if($('#pw').value===(shop.pass||'1234')){sessionStorage.bb_ok=1;showPanel()}else toast('Password ghalat hai')};
 $('#pf').onsubmit=e=>{e.preventDefault();const f=e.target,v=k=>f.elements[k].value.trim();
@@ -175,10 +174,11 @@ $('#plist').onclick=e=>{const d=e.target.dataset;
  if(d.d&&confirm('Ye product delete karein?')){shop.products=shop.products.filter(p=>p.id!==+d.d);refresh()}};
 $('#file').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('#img').value=c.toDataURL('image/jpeg',.78);toast('Photo lag gayi ✓')};im.src=r.result};r.readAsDataURL(file)};
-[['#s_wa','whatsapp'],['#s_ig','instagram'],['#s_cur','currency'],['#s_pw','pass']].forEach(([s,k])=>$(s).oninput=e=>{shop[k]=e.target.value.trim();save();links();renderShop();renderCart()});
+[['#s_wa','whatsapp'],['#s_ig','instagram'],['#s_tt','tiktok'],['#s_cur','currency'],['#s_pw','pass']].forEach(([s,k])=>$(s).oninput=e=>{shop[k]=e.target.value.trim();save();links();renderShop();renderCart()});
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.SHOP = '+JSON.stringify(shop,null,1)+';\n'],{type:'text/javascript'}));a.download='products.js';a.click();toast('products.js download ho gayi. Ab GitHub par upload karein')};
 $('#reset').onclick=()=>{if(confirm('Draft hata kar live products wapas laayein?')){localStorage.removeItem('bb_draft');location.reload()}};
 renderShop();renderCart();links();
+const hm=()=>{if(location.hash==='#bb-owner')openMgr()};addEventListener('hashchange',hm);hm();
 </script>
 </body>
 </html>
